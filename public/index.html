@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirect Finder</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .card {
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        input, button {
+            border-radius: 50px;
+        }
+        #result {
+            margin-top: 1rem;
+            font-weight: bold;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2 class="mb-4">Redirect Link Finder</h2>
+    <input type="text" id="urlInput" class="form-control mb-3" placeholder="Enter short URL">
+    <button id="checkBtn" class="btn btn-primary w-100 mb-3">Find Final URL</button>
+    <p id="result"></p>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const button = document.getElementById('checkBtn');
+    const result = document.getElementById('result');
+
+    button.addEventListener('click', async () => {
+        const url = document.getElementById('urlInput').value;
+        if (!url) { result.textContent = "Please enter a URL"; return; }
+
+        result.textContent = "Checking...";
+
+        try {
+            const response = await fetch('/resolve', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url })
+            });
+            const data = await response.json();
+            result.textContent = data.finalUrl || data.error;
+        } catch (err) {
+            result.textContent = 'Error fetching URL';
+        }
+    });
+</script>
+
+</body>
+</html>

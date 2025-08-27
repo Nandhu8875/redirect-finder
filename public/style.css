@@ -1,0 +1,26 @@
+<style>
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .card {
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        input, button {
+            border-radius: 50px;
+        }
+        #result {
+            margin-top: 1rem;
+            font-weight: bold;
+            word-break: break-word;
+        }
+    </style>
